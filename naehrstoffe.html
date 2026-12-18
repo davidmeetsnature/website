@@ -473,6 +473,32 @@ body.menu-open .wa-float{display:none}
 .claims{font-size:0.8rem !important;line-height:1.65 !important;color:var(--text-mid);background:rgba(46,74,62,0.05);border-radius:8px;padding:0.9rem 1rem;margin-bottom:1.25rem !important}
 .claims strong{display:block;margin-bottom:0.35rem;color:var(--text-dark,#2e4a3e)}
 .hero .rl-hinweis{color:rgba(255,255,255,0.85);text-align:left;margin:1rem 0 0}
+/* Mobil: Mindestgrößen für Schrift und Tippflächen (nur Handy-Breite) */
+@media (max-width: 767.98px) {
+  .hero__word { font-size: 0.8rem; }
+  .reality__label { font-size: 0.75rem; }
+  .card-link { font-size: 0.82rem; }
+  .card-link__ad { font-size: 0.7rem; }
+  .footer__affiliate { font-size: 0.75rem; opacity: 0.7; }
+  .footer__social-link { font-size: 0.82rem; }
+  .webinare__kanal { font-size: 0.82rem; min-height: 44px; }
+  .webinare__topic-link { font-size: 0.82rem; }
+  .proof__author-name { font-size: 0.85rem; }
+  .proof__author-city { font-size: 0.8rem; }
+  .btn-gold, .btn-cta, .btn-outline-light, .btn-alle-webinare, .vision__webinar-btn { font-size: 0.85rem; }
+  .video-modal__close, .modal__close { width: 44px; height: 44px; }
+  .card-link, .webinare__topic-link, .footer__social-link { position: relative; }
+  .card-link::before, .webinare__topic-link::before, .footer__social-link::before { content: ""; position: absolute; inset: -10px -6px; }
+  .footer__nav button { min-height: 44px; display: inline-flex; align-items: center; }
+  .reveal > a[style*="inline-flex"] { min-height: 44px !important; }
+  .webinar-item__link, .footer__nav a { position: relative; }
+  .webinar-item__link::before { content: ""; position: absolute; inset: -10px -6px; }
+  .footer__nav a::before { content: ""; position: absolute; inset: -8px -6px; }
+  .nav__burger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+  .product-card__tag { font-size: 0.72rem; }
+  .ad-label { font-size: 0.7rem; }
+  .category__count, .footer__disclaimer { font-size: 0.72rem; }
+}
 </style>
 </head>
 <body>
