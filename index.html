@@ -744,6 +744,12 @@ body.menu-open .nav__logo { opacity: 0; pointer-events: none; }
 /* Menü: geschlossen nicht per Tab erreichbar, Schwebe-Knopf bei offenem Menü ausblenden */
 .mobile-menu:not(.open){visibility:hidden}
 body.menu-open .wa-float{display:none}
+.video-modal__iframe-wrap.is-consent { padding-top: 0; }
+.video-consent { position: relative; z-index: 1; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.85rem; padding: 1rem 1.25rem; text-align: center; background: #0f1d18; color: rgba(255,255,255,0.85); font-size: 0.78rem; line-height: 1.55; }
+.video-consent.hidden { display: none; }
+.video-consent a { color: var(--gold); text-decoration: underline; min-height: auto; }
+.video-consent__btn { background: var(--gold); color: var(--dark); border: none; border-radius: 2px; padding: 0.7rem 1.3rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; cursor: pointer; min-height: 44px; }
+.video-consent__btn:hover { background: #d4b892; }
 </style>
 </head>
 <body>
@@ -757,7 +763,7 @@ body.menu-open .wa-float{display:none}
       <button class="modal__close" onclick="closeModal('impressum')" aria-label="Schließen">✕</button>
     </div>
     <div class="modal__body">
-      <h3>Angaben gemäß § 5 TMG</h3>
+      <h3>Angaben gemäß § 5 DDG</h3>
       <p>David Müller<br>Trillerstraße 10<br>08066 Zwickau</p>
       <h3>Kontakt</h3>
       <p>E-Mail: <a href="mailto:eq-david@gmx.de">eq-david@gmx.de</a><br>
@@ -768,7 +774,7 @@ body.menu-open .wa-float{display:none}
       <p>David Müller ist als selbstständiger Unternehmer und unabhängiger Business Partner (Independent Business Partner) der Firma Eqology tätig. Er ist weder Angestellter noch bevollmächtigter Vertreter der Firma Eqology und handelt ausschließlich in eigener Verantwortung.</p>
       <p>Er ist kein Arzt, Heilpraktiker oder Therapeut. Die Inhalte dieser Website dienen ausschließlich der allgemeinen Information und ersetzen keine medizinische oder therapeutische Beratung. Bei gesundheitlichen Beschwerden wenden Sie sich bitte an einen Arzt.</p>
       <h3>Haftung für Inhalte</h3>
-      <p>Als Diensteanbieter bin ich gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG bin ich nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.</p>
+      <p>Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG bin ich nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.</p>
       <h3>Haftung für Links</h3>
       <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte verlinkter Seiten ist stets der jeweilige Anbieter verantwortlich. Eine dauerhafte inhaltliche Kontrolle der verlinkten Seiten ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar.</p>
       <h3>Partnerlink-Hinweis</h3>
@@ -793,39 +799,43 @@ body.menu-open .wa-float{display:none}
       WhatsApp: <a href="https://wa.me/4917622247477">+49 176 22247477</a></p>
 
       <h3>2. Grundsätze der Datenverarbeitung</h3>
-      <p>Personenbezogene Daten werden nur erhoben, soweit dies zur Bereitstellung der Website oder zur Bearbeitung von Anfragen erforderlich ist. Eine Weitergabe an Dritte erfolgt nur, soweit dies gesetzlich erlaubt oder zur Vertragserfüllung notwendig ist. Rechtsgrundlage ist jeweils Art. 6 DSGVO.</p>
+      <p>Personenbezogene Daten werden nur erhoben, soweit dies zur Bereitstellung der Website oder zur Bearbeitung von Anfragen erforderlich ist. Eine Weitergabe an Dritte erfolgt nur, soweit dies gesetzlich erlaubt oder zur Vertragserfüllung notwendig ist. Rechtsgrundlage ist jeweils Art. 6 DSGVO. Personenbezogene Daten werden gelöscht, sobald der Zweck der Verarbeitung entfällt und keine gesetzlichen Aufbewahrungspflichten entgegenstehen; Einzelheiten stehen bei der jeweiligen Verarbeitung.</p>
 
-      <h3>3. Server-Logfiles</h3>
-      <p>Beim Besuch dieser Website werden automatisch technische Daten erhoben (IP-Adresse, Datum/Uhrzeit, Browsertyp, Betriebssystem, aufgerufene Seite). Diese Daten werden nicht mit anderen Quellen zusammengeführt und nach spätestens 7 Tagen gelöscht.<br>
-      <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an technisch sicherem Betrieb).</p>
+      <h3>3. Hosting (GitHub Pages)</h3>
+      <p>Diese Website wird über GitHub Pages bereitgestellt. Anbieter ist GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA (für Nutzer in der EU auch GitHub B.V.). Beim Aufruf der Website verarbeitet GitHub technisch notwendige Daten, insbesondere Ihre IP-Adresse sowie Datum, Uhrzeit und aufgerufene Seite. Nach Angaben von GitHub wird die IP-Adresse von Besuchern einer Pages-Website aus Sicherheitsgründen protokolliert und gespeichert. Auf Art und Dauer dieser Speicherung habe ich keinen Einfluss. Ich selbst erstelle und speichere keine Server-Logfiles.<br>
+      GitHub gibt an, am EU-US Data Privacy Framework teilzunehmen und sich bei Datenübermittlungen in die USA zusätzlich auf die Standardvertragsklauseln der EU-Kommission zu stützen.<br>
+      <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und effizienten Bereitstellung der Website).<br>
+      Datenschutzerklärung GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement</a></p>
 
       <h3>4. Kontaktaufnahme per E-Mail</h3>
       <p>Wenn Sie mich per E-Mail kontaktieren, werden Name, E-Mail-Adresse und Nachrichteninhalt zur Bearbeitung Ihrer Anfrage gespeichert. Die Daten werden nach abschließender Bearbeitung gelöscht, sofern keine gesetzliche Aufbewahrungspflicht besteht.<br>
       <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung) bzw. lit. f DSGVO (berechtigtes Interesse).</p>
 
       <h3>5. Kontaktaufnahme per WhatsApp</h3>
-      <p>Wenn Sie mich über WhatsApp kontaktieren, werden Ihre Nachricht und Ihre Telefonnummer an die WhatsApp Ireland Ltd. (Meta Platforms) übertragen und auf Servern in den USA verarbeitet. Meta ist unter dem EU-US Data Privacy Framework zertifiziert, was eine rechtmäßige Drittlandübertragung ermöglicht.</p>
-      <p>Durch die aktive Kontaktaufnahme per WhatsApp willigen Sie in diese Verarbeitung ein. Ihre Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage genutzt und nicht an weitere Dritte weitergegeben.<br>
-      <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (Einwilligung durch aktive Kontaktaufnahme).<br>
+      <p>Wenn Sie mich über WhatsApp kontaktieren, werden Ihre Nachricht und Ihre Telefonnummer an die WhatsApp Ireland Ltd. (Meta Platforms) übertragen und auf Servern in den USA verarbeitet. Meta ist unter dem EU-US Data Privacy Framework zertifiziert, was eine rechtmäßige Drittlandübertragung ermöglicht. Ihre Nachricht und Ihre Telefonnummer werden zusätzlich in meinem WhatsApp-Konto auf meinem Gerät gespeichert.</p>
+      <p>Ihre Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage genutzt und nicht an weitere Dritte weitergegeben. Sie werden gelöscht, sobald Ihre Anfrage abschließend bearbeitet ist, sofern keine gesetzliche Aufbewahrungspflicht besteht.<br>
+      <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung) bzw. lit. f DSGVO (berechtigtes Interesse an der Bearbeitung von Anfragen).<br>
       Datenschutzerklärung WhatsApp/Meta: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">whatsapp.com/legal/privacy-policy</a></p>
 
       <h3>6. Eingebettete Videos (YouTube)</h3>
-      <p>Diese Website bettet Videos von YouTube (Google Ireland Ltd.) ein. Beim Abspielen werden Daten an YouTube/Google übertragen. Google ist unter dem EU-US Data Privacy Framework zertifiziert.<br>
-      <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO.<br>
+      <p>Einzelne Videos werden von YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; Muttergesellschaft Google LLC, USA) bereitgestellt. Ein Video wird erst geladen, nachdem Sie in der Einblendung ausdrücklich auf „Video laden und abspielen“ geklickt haben. Dabei wird die erweiterte Datenschutzoption von YouTube (youtube-nocookie.com) genutzt. Mit dem Laden werden Daten, insbesondere Ihre IP-Adresse und Informationen zu Ihrem Gerät und Browser, an YouTube/Google übertragen, auch in die USA, und es können Informationen auf Ihrem Endgerät gespeichert oder von dort ausgelesen werden. Ohne Ihren Klick findet keine Verbindung zu YouTube statt. Google ist unter dem EU-US Data Privacy Framework zertifiziert.<br>
+      <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG (Einwilligung durch Klick). Die Einwilligung gilt nur für das jeweilige Video und kann jederzeit mit Wirkung für die Zukunft widerrufen werden, indem Sie das Video schließen oder die Seite verlassen; bereits erfolgte Verarbeitung bleibt davon unberührt.<br>
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
       <h3>7. Terminbuchung (Calendly – geplant)</h3>
       <p>Für die Terminbuchung ist perspektivisch eine Verlinkung zu Calendly (Calendly LLC, USA) vorgesehen. Der Link öffnet die externe Calendly-Website, auf der Calendly eigene Daten erhebt. Es werden keine Calendly-Skripte auf dieser Website eingebettet. Bei Nutzung von Calendly gelten deren eigene Datenschutzbestimmungen: <a href="https://calendly.com/privacy" target="_blank" rel="noopener">calendly.com/privacy</a>. Diese Datenschutzerklärung wird aktualisiert, sobald die Verlinkung aktiv ist.</p>
 
       <h3>8. Affiliate-Links (Eqology)</h3>
-      <p>Diese Website enthält als Werbung gekennzeichnete Partnerlinks zum Eqology-Partnerprogramm. Beim Klick auf einen solchen Link werden technische Daten (u. a. IP-Adresse, Zeitstempel) an Eqology übertragen, um die Vermittlung nachzuverfolgen. Für den Käufer entstehen keine zusätzlichen Kosten.<br>
-      <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an Provisionsnachverfolgung).<br>
-      Datenschutz Eqology: <a href="https://www.eqology.com" target="_blank" rel="noopener">eqology.com</a></p>
+      <p>Diese Website enthält als Werbung gekennzeichnete Partnerlinks zum Eqology-Partnerprogramm. Mit dem Klick auf einen solchen Link verlassen Sie meine Website und rufen die Website der Eqology.no AS (Norwegen) auf. Der Link enthält meine Partnerkennung, damit Eqology einen Kauf meiner Vermittlung zuordnen kann. Wie bei jedem Aufruf einer Website werden dabei technische Daten wie Ihre IP-Adresse an Eqology übermittelt, und auf der Eqology-Website können Cookies gesetzt werden. Dafür ist die Eqology.no AS verantwortlich. Norwegen gehört zum Europäischen Wirtschaftsraum, die DSGVO gilt dort aufgrund des EWR-Abkommens. Für den Käufer entstehen keine zusätzlichen Kosten.</p>
+      <p>Ich selbst erhebe über diese Links keine Daten von Ihnen. Eine Verarbeitung durch mich findet nur statt, soweit mir Eqology Informationen zu vermittelten Käufen mitteilt, zum Beispiel für die Provisionsabrechnung.<br>
+      <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Provisionsabrechnung).<br>
+      Datenschutz Eqology: <a href="https://eqology.com/privacy-policy" target="_blank" rel="noopener">eqology.com/privacy-policy</a></p>
 
       <h3>9. Schriftarten (Bunny Fonts)</h3>
-      <p>Diese Website nutzt Bunny Fonts – einen datenschutzkonformen Schriftartendienst der Bunny.net Europe d.o.o. (Slowenien/EU). Im Gegensatz zu Google Fonts werden dabei keine personenbezogenen Daten an Google übertragen. Die Schriftarten werden ausschließlich von EU-Servern geladen.<br>
+      <p>Diese Website lädt Schriftarten über Bunny Fonts, einen Dienst der BunnyWay d.o.o. (bunny.net), Slowenien. Beim Aufruf der Seite wird dazu Ihre IP-Adresse an Bunny übertragen. Es werden keine Daten an Google übertragen.<br>
+      <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer einheitlichen und ansprechenden Darstellung der Website).<br>
       <a href="https://bunny.net/privacy" target="_blank" rel="noopener">bunny.net/privacy</a></p>
       <h3>10. Keine Cookies / kein Tracking</h3>
-      <p>Diese Website setzt keine eigenen Cookies und verwendet keine Analyse- oder Tracking-Dienste (z. B. Google Analytics, Facebook Pixel). Es findet kein Profiling statt.</p>
+      <p>Diese Website setzt selbst keine Cookies und verwendet keine Analyse- oder Tracking-Dienste (z. B. Google Analytics, Facebook Pixel). Diese Website selbst führt kein Profiling durch. Nur wenn Sie ein YouTube-Video laden (siehe Nr. 6), kann YouTube Informationen auf Ihrem Endgerät speichern.</p>
 
       <h3>11. Ihre Rechte nach DSGVO</h3>
       <p>Sie haben folgende Rechte bezüglich Ihrer personenbezogenen Daten:</p>
@@ -838,11 +848,12 @@ body.menu-open .wa-float{display:none}
         <li>Widerspruch (Art. 21 DSGVO)</li>
         <li>Widerruf einer Einwilligung (Art. 7 Abs. 3 DSGVO)</li>
       </ul>
+      <p><strong>Widerspruchsrecht:</strong> Soweit ich Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeite, haben Sie das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch gegen diese Verarbeitung einzulegen (Art. 21 Abs. 1 DSGVO).</p>
       <p>Zur Ausübung Ihrer Rechte wenden Sie sich an: <a href="mailto:eq-david@gmx.de">eq-david@gmx.de</a></p>
-      <p>Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig ist der Sächsische Datenschutzbeauftragte: <a href="https://www.saechsdsb.de" target="_blank" rel="noopener">saechsdsb.de</a></p>
+      <p>Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig ist die Sächsische Datenschutz- und Transparenzbeauftragte: <a href="https://www.datenschutz.sachsen.de" target="_blank" rel="noopener">datenschutz.sachsen.de</a></p>
 
       <h3>12. Aktualität dieser Erklärung</h3>
-      <p>Stand: Mai 2026. Diese Erklärung wird bei Änderungen des Angebots (z. B. Einbindung Terminbuchungstool) aktualisiert.</p>
+      <p>Stand: Dezember 2026. Diese Erklärung wird bei Änderungen des Angebots (z. B. Einbindung Terminbuchungstool) aktualisiert.</p>
     </div>
   </div>
 </div>
@@ -1179,6 +1190,10 @@ body.menu-open .wa-float{display:none}
     <button class="video-modal__close" onclick="closeVideo()" aria-label="Video schließen">✕</button>
     <div id="videoTitle" style="font-family:'DM Sans',sans-serif;font-size:0.78rem;color:rgba(255,255,255,0.6);padding:0.6rem 1rem 0;letter-spacing:0.05em;"></div>
     <div class="video-modal__iframe-wrap">
+      <div class="video-consent" id="videoConsent">
+        <p>Dieses Video wird von YouTube (Google) bereitgestellt. Wenn du es lädst, werden Daten wie deine IP-Adresse an YouTube/Google übertragen, auch in die USA, und es können Informationen auf deinem Gerät gespeichert oder ausgelesen werden. Vorher passiert nichts. Mit dem Klick willigst du ein; Widerruf jederzeit durch Schließen des Videos. Mehr in der <a href="https://davidmeetsnature.de#datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+        <button type="button" class="video-consent__btn" onclick="loadVideo()">Video laden und abspielen</button>
+      </div>
       <iframe id="videoFrame"
         src=""
         title="Eqology Erklärvideo"
@@ -1236,15 +1251,27 @@ body.menu-open .wa-float{display:none}
     document.body.classList.add("menu-open");
   }
   // Video modal
+  let pendingVideo = null;
+  function loadVideo() {
+    if (!pendingVideo) return;
+    document.getElementById('videoFrame').src = 'https://www.youtube-nocookie.com/embed/' + pendingVideo + '?autoplay=1&rel=0';
+    document.getElementById('videoConsent').classList.add('hidden');
+    document.querySelector('.video-modal__iframe-wrap').classList.remove('is-consent');
+  }
+
   function openVideo(videoId, title) {
     const frame = document.getElementById('videoFrame');
     document.getElementById('videoTitle').textContent = title || '';
     document.getElementById('videoFrame').setAttribute('title', title || 'Eqology Video');
-    frame.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+    frame.src = '';
+    pendingVideo = videoId;
+    document.getElementById('videoConsent').classList.remove('hidden');
+    document.querySelector('.video-modal__iframe-wrap').classList.add('is-consent');
     document.getElementById('videoBackdrop').classList.add('open');
     document.body.classList.add('menu-open');
   }
   function closeVideo() {
+    pendingVideo = null;
     document.getElementById('videoFrame').src = '';
     document.getElementById('videoBackdrop').classList.remove('open');
     document.body.classList.remove('menu-open');
