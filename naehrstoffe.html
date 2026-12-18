@@ -463,6 +463,12 @@ body.menu-open .nav__logo { opacity: 0; pointer-events: none; }
 /* Menü: geschlossen nicht per Tab erreichbar, Schwebe-Knopf bei offenem Menü ausblenden */
 .mobile-menu:not(.open){visibility:hidden}
 body.menu-open .wa-float{display:none}
+.video-modal__iframe-wrap.is-consent { padding-top: 0; }
+.video-consent { position: relative; z-index: 1; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.85rem; padding: 1rem 1.25rem; text-align: center; background: #0f1d18; color: rgba(255,255,255,0.85); font-size: 0.78rem; line-height: 1.55; }
+.video-consent.hidden { display: none; }
+.video-consent a { color: var(--gold); text-decoration: underline; min-height: auto; }
+.video-consent__btn { background: var(--gold); color: var(--dark); border: none; border-radius: 2px; padding: 0.7rem 1.3rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; cursor: pointer; min-height: 44px; }
+.video-consent__btn:hover { background: #d4b892; }
 </style>
 </head>
 <body>
@@ -809,6 +815,10 @@ body.menu-open .wa-float{display:none}
     <button class="video-modal__close" onclick="closeVideo()" aria-label="Video schließen">✕</button>
     <div id="videoTitle" style="font-family:'DM Sans',sans-serif;font-size:0.75rem;color:rgba(255,255,255,0.5);padding:0.6rem 1rem 0;"></div>
     <div class="video-modal__iframe-wrap">
+      <div class="video-consent" id="videoConsent">
+        <p>Dieses Video wird von YouTube (Google) bereitgestellt. Wenn du es lädst, werden Daten wie deine IP-Adresse an YouTube/Google übertragen, auch in die USA, und es können Informationen auf deinem Gerät gespeichert oder ausgelesen werden. Vorher passiert nichts. Mit dem Klick willigst du ein; Widerruf jederzeit durch Schließen des Videos. Mehr in der <a href="https://davidmeetsnature.de#datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+        <button type="button" class="video-consent__btn" onclick="loadVideo()">Video laden und abspielen</button>
+      </div>
       <iframe id="videoFrame" src="" title="Eqology Video"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen></iframe>
@@ -823,14 +833,26 @@ body.menu-open .wa-float{display:none}
 </a>
 
 <script>
+  let pendingVideo = null;
+  function loadVideo() {
+    if (!pendingVideo) return;
+    document.getElementById('videoFrame').src = 'https://www.youtube-nocookie.com/embed/' + pendingVideo + '?autoplay=1&rel=0';
+    document.getElementById('videoConsent').classList.add('hidden');
+    document.querySelector('.video-modal__iframe-wrap').classList.remove('is-consent');
+  }
+
   function openVideo(videoId, title) {
     document.getElementById('videoTitle').textContent = title || '';
     document.getElementById('videoFrame').setAttribute('title', title || 'Eqology Video');
-    document.getElementById('videoFrame').src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+    document.getElementById('videoFrame').src = '';
+    pendingVideo = videoId;
+    document.getElementById('videoConsent').classList.remove('hidden');
+    document.querySelector('.video-modal__iframe-wrap').classList.add('is-consent');
     document.getElementById('videoBackdrop').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
   function closeVideo() {
+    pendingVideo = null;
     document.getElementById('videoFrame').src = '';
     document.getElementById('videoBackdrop').classList.remove('open');
     document.body.style.overflow = '';
