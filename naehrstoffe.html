@@ -460,13 +460,15 @@ body.menu-open .nav__logo { opacity: 0; pointer-events: none; }
   .nav__cta-desktop { display: inline-flex; }
   .nav__burger { display: none; }
 }
+/* Menü: geschlossen nicht per Tab erreichbar, Schwebe-Knopf bei offenem Menü ausblenden */
+.mobile-menu:not(.open){visibility:hidden}
+body.menu-open .wa-float{display:none}
 </style>
 </head>
 <body>
 <a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
 
 <!-- NAV -->
-<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
 
 <nav class="nav" aria-label="Hauptnavigation">
   <a href="https://davidmeetsnature.de" class="nav__logo">David Müller</a>

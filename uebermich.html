@@ -476,12 +476,12 @@ body.menu-open .nav__logo { opacity: 0; pointer-events: none; }
   padding: 2rem 1.25rem; text-align: center; font-size: 0.76rem;
 }
 .footer__nav { display: flex; justify-content: center; gap: 1.5rem; margin-top: 0.85rem; flex-wrap: wrap; }
-.footer__nav button {
+.footer__nav button, .footer__nav a {
   background: none; border: none; cursor: pointer;
   font-size: 0.73rem; color: rgba(255,255,255,0.38); font-family: var(--sans);
   padding: 0.25rem 0; min-height: auto; transition: color 0.25s; text-decoration: underline;
 }
-.footer__nav button:hover { color: var(--gold); }
+.footer__nav button:hover, .footer__nav a:hover { color: var(--gold); }
 .footer__affiliate { margin-top: 1rem; font-size: 0.66rem; opacity: 0.38; line-height: 1.6; }
 .footer__social { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1rem; flex-wrap: wrap; }
 .footer__social-link {
@@ -679,6 +679,9 @@ body.menu-open .nav__logo { opacity: 0; pointer-events: none; }
   .nav__cta-desktop { display: inline-flex; }
   .nav__burger { display: none; }
 }
+/* Menü: geschlossen nicht per Tab erreichbar, Schwebe-Knopf bei offenem Menü ausblenden */
+.mobile-menu:not(.open){visibility:hidden}
+body.menu-open .wa-float{display:none}
 </style>
 </head>
 <body>
@@ -751,8 +754,8 @@ body.menu-open .nav__logo { opacity: 0; pointer-events: none; }
     </a>
   </div>
   <div class="footer__nav">
-    <button onclick="openModal('impressum')">Impressum</button>
-    <button onclick="openModal('datenschutz')">Datenschutz</button>
+    <a href="https://davidmeetsnature.de#impressum">Impressum</a>
+    <a href="https://davidmeetsnature.de#datenschutz">Datenschutz</a>
   </div>
   <p class="footer__affiliate">* Partnerlinks: Bei einer Bestellung über diese Links erhalte ich eine Provision – für dich entstehen keine Mehrkosten.</p>
 </footer>
