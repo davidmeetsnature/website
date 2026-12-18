@@ -741,10 +741,13 @@ body.menu-open .nav__logo { opacity: 0; pointer-events: none; }
   .modal { max-width: 640px; margin: auto; border-radius: 8px; align-self: center; }
   .modal-backdrop { align-items: center; }
 }
+/* Menü: geschlossen nicht per Tab erreichbar, Schwebe-Knopf bei offenem Menü ausblenden */
+.mobile-menu:not(.open){visibility:hidden}
+body.menu-open .wa-float{display:none}
 </style>
 </head>
 <body>
-<a href="#vision" class="skip-link">Zum Hauptinhalt springen</a>
+<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
 
 <!-- IMPRESSUM MODAL -->
 <div class="modal-backdrop" id="impressumBackdrop">
@@ -848,11 +851,10 @@ body.menu-open .nav__logo { opacity: 0; pointer-events: none; }
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <p class="mobile-menu__label">Navigation</p>
   <ul class="mobile-menu__nav">
-    <li><a href="#ueber" onclick="closeMenu()">Über mich <span class="arrow">→</span></a></li>
-    <li><a href="#vision" onclick="closeMenu()">Mein Angebot <span class="arrow">→</span></a></li>
+    <li><a href="https://davidmeetsnature.de/uebermich" onclick="closeMenu()">Über mich <span class="arrow">→</span></a></li>
+    <li><a href="https://davidmeetsnature.de/eqology" onclick="closeMenu()">Mein Angebot <span class="arrow">→</span></a></li>
     <li><a href="https://davidmeetsnature.de/webinare" onclick="closeMenu()">Webinare <span class="arrow">→</span></a></li>
-    <li><a href="#analyse" onclick="closeMenu()">Nährstoffe <span class="arrow">→</span></a></li>
-    <li><a href="https://davidmeetsnature.de/naehrstoffe" onclick="closeMenu()">Eqology Produkte <span class="arrow">→</span></a></li>
+    <li><a href="https://davidmeetsnature.de/naehrstoffe" onclick="closeMenu()">Nährstoffe <span class="arrow">→</span></a></li>
   </ul>
   <div class="mobile-menu__cta-wrap">
     <a href="#kontakt" class="mobile-menu__cta" onclick="closeMenu()">Lass uns sprechen</a>
@@ -864,11 +866,10 @@ body.menu-open .nav__logo { opacity: 0; pointer-events: none; }
 <nav class="nav" id="nav" aria-label="Hauptnavigation">
   <a href="#" class="nav__logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">David Müller</a>
   <ul class="nav__links">
-    <li><a href="#ueber">Über mich</a></li>
-    <li><a href="#vision">Mein Angebot</a></li>
+    <li><a href="https://davidmeetsnature.de/uebermich">Über mich</a></li>
+    <li><a href="https://davidmeetsnature.de/eqology">Mein Angebot</a></li>
     <li><a href="https://davidmeetsnature.de/webinare">Webinare</a></li>
-    <li><a href="#analyse">Nährstoffe</a></li>
-    <li><a href="https://davidmeetsnature.de/naehrstoffe">Eqology</a></li>
+    <li><a href="https://davidmeetsnature.de/naehrstoffe">Nährstoffe</a></li>
   </ul>
   <a href="#kontakt" class="nav__cta-desktop">Termin</a>
   <button class="nav__burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
@@ -877,7 +878,7 @@ body.menu-open .nav__logo { opacity: 0; pointer-events: none; }
 </nav>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="main">
   <img src="Hintergrund.png" alt="Norwegische Natur – Gesundheit, Natur und Freiheit" class="hero__bg">
   <div class="hero__overlay"></div>
   <div class="hero__content reveal">
