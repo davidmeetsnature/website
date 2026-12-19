@@ -271,6 +271,19 @@ body.menu-open .wa-float{display:none}
   .wa-float svg { width: 26px; height: 26px; }
   .wa-float__text { display: none; }
 }
+
+/* Kategorien aufklappbar (mobil eingeklappt, Desktop immer offen) */
+.alle-toggle { display: none; }
+.category__header { list-style: none; cursor: default; }
+.category__header::-webkit-details-marker { display: none; }
+@media (max-width: 767.98px) {
+  .alle-toggle { display: block; width: 100%; min-height: 48px; margin: 0 0 1.25rem; background: none; border: 1px solid rgba(46,74,62,0.25); border-radius: 4px; color: var(--dark); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+  .category { margin-bottom: 1.25rem; }
+  .category__header { cursor: pointer; margin-bottom: 0; min-height: 48px; }
+  .category[open] > .category__header { margin-bottom: 1.25rem; }
+  .category__header::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--dark); margin-left: 0.6rem; width: 1.2rem; text-align: center; }
+  .category[open] > .category__header::after { content: "–"; }
+}
 </style>
 </head>
 <body>
@@ -333,13 +346,15 @@ body.menu-open .wa-float{display:none}
     <p class="disclaimer__text">EQ-Produkte dienen nicht dem Zweck der Heilung, Behandlung, Diagnose oder Vorbeugung von Krankheiten.</p>
   </div>
 
+  <button type="button" class="alle-toggle" id="alleToggle" aria-expanded="false">Alle Themen öffnen</button>
+
   <!-- HERZ, BLUT & ENERGIE -->
-  <div class="category reveal">
-    <div class="category__header">
+  <details class="category reveal" open>
+    <summary class="category__header">
       <span class="category__icon">🫀</span>
       <h2 class="category__title">Herz, Blut & Energie</h2>
       <span class="category__count">3 Webinare</span>
-    </div>
+    </summary>
     <div class="webinar-list">
       <div class="webinar-item">
         <div class="webinar-item__title">Nr. 1: Omega-3 und Q10: ein Überblick</div>
@@ -354,15 +369,15 @@ body.menu-open .wa-float{display:none}
         <a href="https://wa.me/4917622247477?text=Hallo+David%2C+ich+m%C3%B6chte+das+Webinar+Nr.+3+kostenlos+erhalten." class="webinar-item__link" target="_blank" rel="noopener">Anfordern →</a>
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- GEHIRN, NERVEN & PSYCHE -->
-  <div class="category reveal">
-    <div class="category__header">
+  <details class="category reveal" open>
+    <summary class="category__header">
       <span class="category__icon">🧠</span>
       <h2 class="category__title">Gehirn, Nerven & Psyche</h2>
       <span class="category__count">4 Webinare</span>
-    </div>
+    </summary>
     <div class="webinar-list">
       <div class="webinar-item">
         <div class="webinar-item__title">Nr. 4: Gehirn & Lernen: Nährstoffe im Überblick</div>
@@ -381,15 +396,15 @@ body.menu-open .wa-float{display:none}
         <a href="https://wa.me/4917622247477?text=Hallo+David%2C+ich+m%C3%B6chte+das+Webinar+Nr.+7+kostenlos+erhalten." class="webinar-item__link" target="_blank" rel="noopener">Anfordern →</a>
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- HORMONE & STOFFWECHSEL -->
-  <div class="category reveal">
-    <div class="category__header">
+  <details class="category reveal" open>
+    <summary class="category__header">
       <span class="category__icon">🦋</span>
       <h2 class="category__title">Stoffwechsel & Ernährung</h2>
       <span class="category__count">4 Webinare</span>
-    </div>
+    </summary>
     <div class="webinar-list">
       <div class="webinar-item">
         <div class="webinar-item__title">Nr. 8: Schilddrüse und Ernährung: ein Überblick</div>
@@ -408,15 +423,15 @@ body.menu-open .wa-float{display:none}
         <a href="https://wa.me/4917622247477?text=Hallo+David%2C+ich+m%C3%B6chte+das+Webinar+Nr.+11+kostenlos+erhalten." class="webinar-item__link" target="_blank" rel="noopener">Anfordern →</a>
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- DARM & VERDAUUNG -->
-  <div class="category reveal">
-    <div class="category__header">
+  <details class="category reveal" open>
+    <summary class="category__header">
       <span class="category__icon">🌿</span>
       <h2 class="category__title">Darm & Verdauung</h2>
       <span class="category__count">3 Webinare</span>
-    </div>
+    </summary>
     <div class="webinar-list">
       <div class="webinar-item">
         <div class="webinar-item__title">Nr. 12: Darm und Ernährung: ein Überblick</div>
@@ -431,15 +446,15 @@ body.menu-open .wa-float{display:none}
         <a href="https://wa.me/4917622247477?text=Hallo+David%2C+ich+m%C3%B6chte+das+Webinar+Nr.+14+kostenlos+erhalten." class="webinar-item__link" target="_blank" rel="noopener">Anfordern →</a>
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- GELENKE, MUSKELN & BEWEGUNG -->
-  <div class="category reveal">
-    <div class="category__header">
+  <details class="category reveal" open>
+    <summary class="category__header">
       <span class="category__icon">🦴</span>
       <h2 class="category__title">Gelenke, Muskeln & Bewegung</h2>
       <span class="category__count">4 Webinare</span>
-    </div>
+    </summary>
     <div class="webinar-list">
       <div class="webinar-item">
         <div class="webinar-item__title">Nr. 15: Gelenke und Nährstoffe im Alltag</div>
@@ -458,15 +473,15 @@ body.menu-open .wa-float{display:none}
         <a href="https://wa.me/4917622247477?text=Hallo+David%2C+ich+m%C3%B6chte+das+Webinar+Nr.+18+kostenlos+erhalten." class="webinar-item__link" target="_blank" rel="noopener">Anfordern →</a>
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- HAUT, ZÄHNE & ÄUSSERE GESUNDHEIT -->
-  <div class="category reveal">
-    <div class="category__header">
+  <details class="category reveal" open>
+    <summary class="category__header">
       <span class="category__icon">✨</span>
       <h2 class="category__title">Haut & Zähne</h2>
       <span class="category__count">3 Webinare</span>
-    </div>
+    </summary>
     <div class="webinar-list">
       <div class="webinar-item">
         <div class="webinar-item__title">Nr. 19: Haut und Ernährung: fünf Grundlagen</div>
@@ -481,15 +496,15 @@ body.menu-open .wa-float{display:none}
         <a href="https://wa.me/4917622247477?text=Hallo+David%2C+ich+m%C3%B6chte+das+Webinar+Nr.+21+kostenlos+erhalten." class="webinar-item__link" target="_blank" rel="noopener">Anfordern →</a>
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- FAMILIE, KINDER & KINDERWUNSCH -->
-  <div class="category reveal">
-    <div class="category__header">
+  <details class="category reveal" open>
+    <summary class="category__header">
       <span class="category__icon">👶</span>
       <h2 class="category__title">Familie, Kinder & Kinderwunsch</h2>
       <span class="category__count">4 Webinare</span>
-    </div>
+    </summary>
     <div class="webinar-list">
       <div class="webinar-item">
         <div class="webinar-item__title">Nr. 22: Ernährung für Kinder: ein Überblick</div>
@@ -508,15 +523,15 @@ body.menu-open .wa-float{display:none}
         <a href="https://wa.me/4917622247477?text=Hallo+David%2C+ich+m%C3%B6chte+das+Webinar+Nr.+25+kostenlos+erhalten." class="webinar-item__link" target="_blank" rel="noopener">Anfordern →</a>
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- ZELLGESUNDHEIT & ERNÄHRUNG -->
-  <div class="category reveal">
-    <div class="category__header">
+  <details class="category reveal" open>
+    <summary class="category__header">
       <span class="category__icon">🌱</span>
       <h2 class="category__title">Zellgesundheit & Ernährung</h2>
       <span class="category__count">2 Webinare</span>
-    </div>
+    </summary>
     <div class="webinar-list">
       <div class="webinar-item">
         <div class="webinar-item__title">Nr. 26: Zellgesundheit und Ernährung: ein Überblick</div>
@@ -527,15 +542,15 @@ body.menu-open .wa-float{display:none}
         <a href="https://wa.me/4917622247477?text=Hallo+David%2C+ich+m%C3%B6chte+das+Webinar+Nr.+27+kostenlos+erhalten." class="webinar-item__link" target="_blank" rel="noopener">Anfordern →</a>
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- WISSEN & HINTERGRUND -->
-  <div class="category reveal">
-    <div class="category__header">
+  <details class="category reveal" open>
+    <summary class="category__header">
       <span class="category__icon">🌊</span>
       <h2 class="category__title">Wissen & Hintergrund</h2>
       <span class="category__count">2 Webinare</span>
-    </div>
+    </summary>
     <div class="webinar-list">
       <div class="webinar-item">
         <div class="webinar-item__title">Nr. 28: Nordic Health: Ernährung in Skandinavien</div>
@@ -546,7 +561,7 @@ body.menu-open .wa-float{display:none}
         <a href="https://wa.me/4917622247477?text=Hallo+David%2C+ich+m%C3%B6chte+das+Webinar+Nr.+29+kostenlos+erhalten." class="webinar-item__link" target="_blank" rel="noopener">Anfordern →</a>
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- BOTTOM CTA -->
   <div class="bottom-cta reveal">
@@ -589,6 +604,37 @@ body.menu-open .wa-float{display:none}
     });
   }, { threshold: 0.08 });
   revealEls.forEach(el => ro.observe(el));
+</script>
+<script>
+(function () {
+  var mq = window.matchMedia("(max-width: 767.98px)");
+  var cats = document.querySelectorAll("details.category");
+  var knopf = document.getElementById("alleToggle");
+  function beschrifte() {
+    var alleOffen = true;
+    cats.forEach(function (d) { if (!d.open) alleOffen = false; });
+    knopf.textContent = alleOffen ? "Alle Themen schließen" : "Alle Themen öffnen";
+    knopf.setAttribute("aria-expanded", String(alleOffen));
+  }
+  function setze() {
+    cats.forEach(function (d, i) {
+      d.open = mq.matches ? i === 0 : true;
+      d.querySelector("summary").tabIndex = mq.matches ? 0 : -1;
+    });
+    beschrifte();
+  }
+  setze();
+  if (mq.addEventListener) mq.addEventListener("change", setze);
+  cats.forEach(function (d) {
+    d.addEventListener("toggle", beschrifte);
+    d.querySelector("summary").addEventListener("click", function (e) { if (!mq.matches) e.preventDefault(); });
+  });
+  knopf.addEventListener("click", function () {
+    var oeffnen = knopf.getAttribute("aria-expanded") !== "true";
+    cats.forEach(function (d) { d.open = oeffnen; });
+    beschrifte();
+  });
+})();
 </script>
 <script>
 (function () {
