@@ -711,7 +711,13 @@ body.menu-open .wa-float{display:none}
   .wa-float { width: 52px; height: 52px; padding: 0; justify-content: center; gap: 0; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); right: 1rem; }
   .wa-float svg { width: 26px; height: 26px; }
   .wa-float__text { display: none; }
+  /* Kürzere Seiten: Stimmen und Karten als Wischreihe (alle Inhalte bleiben, nur nebeneinander) */
+  .proof__cards { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 -1.25rem; padding: 0 1.25rem 0.75rem; scroll-padding: 0 1.25rem; gap: 1rem; }
+  .proof__cards > * { flex: 0 0 80%; scroll-snap-align: start; opacity: 1 !important; transform: none !important; /* !important mit Absicht: Einblend-Animation (.reveal) würde Karten außerhalb des Sichtbereichs verstecken */ }
+  .wisch-hinweis { display: block; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--gold); margin: 0 0 0.9rem; }
+  .wisch-hinweis--hell { color: var(--text-soft); }
 }
+@media (min-width: 768px) { .wisch-hinweis { display: none; } }
 </style>
 </head>
 <body>
@@ -794,7 +800,8 @@ body.menu-open .wa-float{display:none}
 <section class="proof">
   <div class="proof__label">Stimmen</div>
   <h2>Was Menschen sagen.</h2>
-  <div class="proof__cards">
+  <p class="wisch-hinweis">← Zum Weiterlesen nach links wischen →</p>
+  <div class="proof__cards" tabindex="0" role="region" aria-label="Kundenstimmen">
     <div class="proof__card reveal">
       <p class="proof__quote">„David Müller überzeugt durch eine sehr kompetente und professionelle Beratung rund um Mikronährstoffe. Besonders positiv finde ich, dass er sich Zeit nimmt, verständlich erklärt und individuell auf Fragen eingeht. Auch die Schulungen sind informativ, praxisnah und hochwertig aufgebaut. Klare Empfehlung für alle, die Wert auf Qualität und fundiertes Wissen legen."</p>
       <div class="proof__author">
