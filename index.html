@@ -777,6 +777,15 @@ body.menu-open .wa-float{display:none}
   .ad-label { font-size: 0.7rem; }
   .category__count, .footer__disclaimer { font-size: 0.72rem; }
 }
+/* Mobil: Startseiten-Anfang entzerren (nur Handy-Breite): Knopf vor dem langen Text, kompaktere Überschrift */
+@media (max-width: 767.98px) {
+  .hero__content { display: flex; flex-direction: column; align-items: flex-start; }
+  .hero__title { font-size: clamp(1.5rem, 6vw, 1.95rem); line-height: 1.25; margin-bottom: 1rem; }
+  .hero__title .break { margin: 0.8rem 0; }
+  .hero__sub { font-size: 0.92rem; line-height: 1.65; margin-bottom: 1.4rem; max-width: none; }
+  .hero__content .btn-gold { order: 4; }
+  .hero__content .hero__desc { order: 5; font-size: 0.92rem; line-height: 1.7; max-width: none; margin: 1.5rem 0 0; }
+}
 </style>
 </head>
 <body>
